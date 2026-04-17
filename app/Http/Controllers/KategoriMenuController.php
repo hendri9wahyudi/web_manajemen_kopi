@@ -2,63 +2,94 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\KategoriMenu;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
+use Illuminate\Database\QueryException;
 
 class KategoriMenuController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(Request $request)
     {
-        //
+        $q = $request->q;
+
+        $kategori = KategoriMenu::when($q, function ($query) use ($q) {
+                $query->where('nama_kategori', 'like', "%{$q}%")
+                      ->orWhere('deskripsi', 'like', "%{$q}%");
+            })
+            ->orderBy('id_kategori', 'desc')
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('kategori_menu.index', compact('kategori', 'q'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
+        return view('kategori_menu.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'nama_kategori' => ['required', 'string', 'max:100', 'unique:kategori_menu,nama_kategori'],
+            'deskripsi'     => ['nullable', 'string', 'max:255'],
+        ], [
+            'nama_kategori.required' => 'Nama kategori wajib diisi.',
+            'nama_kategori.unique'   => 'Nama kategori sudah digunakan.',
+        ]);
+
+        KategoriMenu::create($validated);
+
+        return redirect()
+            ->route('kategori-menu.index')
+            ->with('success', 'Kategori menu berhasil ditambahkan.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function edit($id)
     {
-        //
+        $kategori = KategoriMenu::findOrFail($id);
+        return view('kategori_menu.edit', compact('kategori'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function update(Request $request, $id)
     {
-        //
+        $kategori = KategoriMenu::findOrFail($id);
+
+        $validated = $request->validate([
+            'nama_kategori' => [
+                'required',
+                'string',
+                'max:100',
+                Rule::unique('kategori_menu', 'nama_kategori')->ignore($kategori->id_kategori, 'id_kategori'),
+            ],
+            'deskripsi' => ['nullable', 'string', 'max:255'],
+        ], [
+            'nama_kategori.required' => 'Nama kategori wajib diisi.',
+            'nama_kategori.unique'   => 'Nama kategori sudah digunakan.',
+        ]);
+
+        $kategori->update($validated);
+
+        return redirect()
+            ->route('kategori-menu.index')
+            ->with('success', 'Kategori menu berhasil diperbarui.');
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    public function destroy($id)
     {
-        //
-    }
+        $kategori = KategoriMenu::findOrFail($id);
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        try {
+            $kategori->delete();
+
+            return redirect()
+                ->route('kategori-menu.index')
+                ->with('success', 'Kategori menu berhasil dihapus.');
+        } catch (QueryException $e) {
+            return redirect()
+                ->route('kategori-menu.index')
+                ->with('error', 'Kategori tidak bisa dihapus karena masih dipakai pada data menu.');
+        }
     }
 }
