@@ -377,7 +377,7 @@
                 <span>📂</span> <span>Kategori Menu</span>
             </a>
 
-            <a href="#" onclick="return false;">
+            <a href="{{ route('menu.index') }}" class="{{ request()->routeIs('menu.*') ? 'active' : '' }}">
                 <span>🍽️</span> <span>Menu</span>
             </a>
 

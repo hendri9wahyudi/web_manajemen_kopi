@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KategoriMenuController;
+use App\Http\Controllers\MenuController;
 
 Route::get('/', function () {
     return redirect('/login');
@@ -54,4 +55,30 @@ Route::middleware('auth')->group(function () {
     Route::delete('/kategori-menu/{id}', [KategoriMenuController::class, 'destroy'])
         ->middleware('role:kepala,owner')
         ->name('kategori-menu.destroy');
+    
+        // Staff, kepala, owner bisa melihat daftar menu
+    Route::get('/menu', [MenuController::class, 'index'])
+        ->middleware('role:staff,kepala,owner')
+        ->name('menu.index');
+
+    // Hanya kepala & owner yang bisa CRUD
+    Route::get('/menu/create', [MenuController::class, 'create'])
+        ->middleware('role:kepala,owner')
+        ->name('menu.create');
+
+    Route::post('/menu', [MenuController::class, 'store'])
+        ->middleware('role:kepala,owner')
+        ->name('menu.store');
+
+    Route::get('/menu/{id}/edit', [MenuController::class, 'edit'])
+        ->middleware('role:kepala,owner')
+        ->name('menu.edit');
+
+    Route::put('/menu/{id}', [MenuController::class, 'update'])
+        ->middleware('role:kepala,owner')
+        ->name('menu.update');
+
+    Route::delete('/menu/{id}', [MenuController::class, 'destroy'])
+        ->middleware('role:kepala,owner')
+        ->name('menu.destroy');
 });

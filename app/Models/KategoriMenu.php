@@ -16,4 +16,9 @@ class KategoriMenu extends Model
         'nama_kategori',
         'deskripsi',
     ];
+
+    public function menus()
+    {
+        return $this->hasMany(Menu::class, 'id_kategori', 'id_kategori');
+    }
 }
