@@ -24,4 +24,9 @@ class BahanBaku extends Model
     {
         return $this->belongsTo(Satuan::class, 'id_satuan', 'id_satuan');
     }
+
+    public function detailPembelian()
+    {
+        return $this->hasMany(DetailPembelian::class, 'id_bahan', 'id_bahan');
+    }
 }

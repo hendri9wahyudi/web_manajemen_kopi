@@ -389,8 +389,8 @@
                 <span>🚚</span> <span>Supplier</span>
             </a>
 
-            <a href="#" onclick="return false;">
-                <span>🧾</span> <span>Penjualan</span>
+            <a href="{{ route('pembelian.index') }}" class="{{ request()->routeIs('pembelian.*') ? 'active' : '' }}">
+                <span>🛒</span> <span>Pembelian / Restok</span>
             </a>
         </nav>
     </aside>

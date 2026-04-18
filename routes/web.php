@@ -7,6 +7,7 @@ use App\Http\Controllers\KategoriMenuController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\BahanBakuController;
 use App\Http\Controllers\SupplierController;
+use App\Http\Controllers\PembelianController;
 
 Route::get('/', function () {
     return redirect('/login');
@@ -135,4 +136,30 @@ Route::put('/supplier/{id}', [SupplierController::class, 'update'])
 Route::delete('/supplier/{id}', [SupplierController::class, 'destroy'])
     ->middleware('role:kepala,owner')
     ->name('supplier.destroy');
+
+// Staff, kepala, owner bisa melihat daftar pembelian
+Route::get('/pembelian', [PembelianController::class, 'index'])
+    ->middleware('role:staff,kepala,owner')
+    ->name('pembelian.index');
+
+// Hanya kepala & owner yang bisa CRUD
+Route::get('/pembelian/create', [PembelianController::class, 'create'])
+    ->middleware('role:kepala,owner')
+    ->name('pembelian.create');
+
+Route::post('/pembelian', [PembelianController::class, 'store'])
+    ->middleware('role:kepala,owner')
+    ->name('pembelian.store');
+
+Route::get('/pembelian/{id}/edit', [PembelianController::class, 'edit'])
+    ->middleware('role:kepala,owner')
+    ->name('pembelian.edit');
+
+Route::put('/pembelian/{id}', [PembelianController::class, 'update'])
+    ->middleware('role:kepala,owner')
+    ->name('pembelian.update');
+
+Route::delete('/pembelian/{id}', [PembelianController::class, 'destroy'])
+    ->middleware('role:kepala,owner')
+    ->name('pembelian.destroy');
 });
