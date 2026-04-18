@@ -385,6 +385,10 @@
                 <span>📦</span> <span>Bahan Baku</span>
             </a>
 
+            <a href="{{ route('supplier.index') }}" class="{{ request()->routeIs('supplier.*') ? 'active' : '' }}">
+                <span>🚚</span> <span>Supplier</span>
+            </a>
+
             <a href="#" onclick="return false;">
                 <span>🧾</span> <span>Penjualan</span>
             </a>

@@ -6,6 +6,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KategoriMenuController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\BahanBakuController;
+use App\Http\Controllers\SupplierController;
 
 Route::get('/', function () {
     return redirect('/login');
@@ -108,28 +109,30 @@ Route::put('/bahan-baku/{id}', [BahanBakuController::class, 'update'])
 Route::delete('/bahan-baku/{id}', [BahanBakuController::class, 'destroy'])
     ->middleware('role:kepala,owner')
     ->name('bahan-baku.destroy');// Staff, kepala, owner bisa melihat daftar bahan baku
-Route::get('/bahan-baku', [BahanBakuController::class, 'index'])
+
+// Staff, kepala, owner bisa melihat daftar supplier
+Route::get('/supplier', [SupplierController::class, 'index'])
     ->middleware('role:staff,kepala,owner')
-    ->name('bahan-baku.index');
+    ->name('supplier.index');
 
 // Hanya kepala & owner yang bisa CRUD
-Route::get('/bahan-baku/create', [BahanBakuController::class, 'create'])
+Route::get('/supplier/create', [SupplierController::class, 'create'])
     ->middleware('role:kepala,owner')
-    ->name('bahan-baku.create');
+    ->name('supplier.create');
 
-Route::post('/bahan-baku', [BahanBakuController::class, 'store'])
+Route::post('/supplier', [SupplierController::class, 'store'])
     ->middleware('role:kepala,owner')
-    ->name('bahan-baku.store');
+    ->name('supplier.store');
 
-Route::get('/bahan-baku/{id}/edit', [BahanBakuController::class, 'edit'])
+Route::get('/supplier/{id}/edit', [SupplierController::class, 'edit'])
     ->middleware('role:kepala,owner')
-    ->name('bahan-baku.edit');
+    ->name('supplier.edit');
 
-Route::put('/bahan-baku/{id}', [BahanBakuController::class, 'update'])
+Route::put('/supplier/{id}', [SupplierController::class, 'update'])
     ->middleware('role:kepala,owner')
-    ->name('bahan-baku.update');
+    ->name('supplier.update');
 
-Route::delete('/bahan-baku/{id}', [BahanBakuController::class, 'destroy'])
+Route::delete('/supplier/{id}', [SupplierController::class, 'destroy'])
     ->middleware('role:kepala,owner')
-    ->name('bahan-baku.destroy');
+    ->name('supplier.destroy');
 });
