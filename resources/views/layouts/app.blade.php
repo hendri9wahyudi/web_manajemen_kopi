@@ -381,7 +381,7 @@
                 <span>🍽️</span> <span>Menu</span>
             </a>
 
-            <a href="#" onclick="return false;">
+            <a href="{{ route('bahan-baku.index') }}" class="{{ request()->routeIs('bahan-baku.*') ? 'active' : '' }}">
                 <span>📦</span> <span>Bahan Baku</span>
             </a>
 

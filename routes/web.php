@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KategoriMenuController;
 use App\Http\Controllers\MenuController;
+use App\Http\Controllers\BahanBakuController;
 
 Route::get('/', function () {
     return redirect('/login');
@@ -16,69 +17,119 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
-    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-    Route::get('/dashboard', [DashboardController::class, 'index'])
-        ->middleware('role:staff,kepala,owner')
-        ->name('dashboard');
+Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->middleware('role:staff,kepala,owner')
+    ->name('dashboard');
 
-    Route::get('/owner-only', function () {
-        return 'Halaman owner';
-    })->middleware('role:owner');
+Route::get('/owner-only', function () {
+    return 'Halaman owner';
+})->middleware('role:owner');
 
-    Route::get('/kepala-owner', function () {
-        return 'Halaman kepala dan owner';
-    })->middleware('role:kepala,owner');
+Route::get('/kepala-owner', function () {
+    return 'Halaman kepala dan owner';
+})->middleware('role:kepala,owner');
 
-    // Staff, kepala, owner bisa melihat daftar kategori
-    Route::get('/kategori-menu', [KategoriMenuController::class, 'index'])
-        ->middleware('role:staff,kepala,owner')
-        ->name('kategori-menu.index');
+// Staff, kepala, owner bisa melihat daftar kategori
+Route::get('/kategori-menu', [KategoriMenuController::class, 'index'])
+    ->middleware('role:staff,kepala,owner')
+    ->name('kategori-menu.index');
 
-    // Hanya kepala & owner yang bisa CRUD
-    Route::get('/kategori-menu/create', [KategoriMenuController::class, 'create'])
-        ->middleware('role:kepala,owner')
-        ->name('kategori-menu.create');
+// Hanya kepala & owner yang bisa CRUD
+Route::get('/kategori-menu/create', [KategoriMenuController::class, 'create'])
+    ->middleware('role:kepala,owner')
+    ->name('kategori-menu.create');
 
-    Route::post('/kategori-menu', [KategoriMenuController::class, 'store'])
-        ->middleware('role:kepala,owner')
-        ->name('kategori-menu.store');
+Route::post('/kategori-menu', [KategoriMenuController::class, 'store'])
+    ->middleware('role:kepala,owner')
+    ->name('kategori-menu.store');
 
-    Route::get('/kategori-menu/{id}/edit', [KategoriMenuController::class, 'edit'])
-        ->middleware('role:kepala,owner')
-        ->name('kategori-menu.edit');
+Route::get('/kategori-menu/{id}/edit', [KategoriMenuController::class, 'edit'])
+    ->middleware('role:kepala,owner')
+    ->name('kategori-menu.edit');
 
-    Route::put('/kategori-menu/{id}', [KategoriMenuController::class, 'update'])
-        ->middleware('role:kepala,owner')
-        ->name('kategori-menu.update');
+Route::put('/kategori-menu/{id}', [KategoriMenuController::class, 'update'])
+    ->middleware('role:kepala,owner')
+    ->name('kategori-menu.update');
 
-    Route::delete('/kategori-menu/{id}', [KategoriMenuController::class, 'destroy'])
-        ->middleware('role:kepala,owner')
-        ->name('kategori-menu.destroy');
+Route::delete('/kategori-menu/{id}', [KategoriMenuController::class, 'destroy'])
+    ->middleware('role:kepala,owner')
+    ->name('kategori-menu.destroy');
     
-        // Staff, kepala, owner bisa melihat daftar menu
-    Route::get('/menu', [MenuController::class, 'index'])
-        ->middleware('role:staff,kepala,owner')
-        ->name('menu.index');
+// Staff, kepala, owner bisa melihat daftar menu
+Route::get('/menu', [MenuController::class, 'index'])
+    ->middleware('role:staff,kepala,owner')
+    ->name('menu.index');
 
-    // Hanya kepala & owner yang bisa CRUD
-    Route::get('/menu/create', [MenuController::class, 'create'])
-        ->middleware('role:kepala,owner')
-        ->name('menu.create');
+// Hanya kepala & owner yang bisa CRUD
+Route::get('/menu/create', [MenuController::class, 'create'])
+    ->middleware('role:kepala,owner')
+    ->name('menu.create');
 
-    Route::post('/menu', [MenuController::class, 'store'])
-        ->middleware('role:kepala,owner')
-        ->name('menu.store');
+Route::post('/menu', [MenuController::class, 'store'])
+    ->middleware('role:kepala,owner')
+    ->name('menu.store');
 
-    Route::get('/menu/{id}/edit', [MenuController::class, 'edit'])
-        ->middleware('role:kepala,owner')
-        ->name('menu.edit');
+Route::get('/menu/{id}/edit', [MenuController::class, 'edit'])
+    ->middleware('role:kepala,owner')
+    ->name('menu.edit');
 
-    Route::put('/menu/{id}', [MenuController::class, 'update'])
-        ->middleware('role:kepala,owner')
-        ->name('menu.update');
+Route::put('/menu/{id}', [MenuController::class, 'update'])
+    ->middleware('role:kepala,owner')
+    ->name('menu.update');
 
-    Route::delete('/menu/{id}', [MenuController::class, 'destroy'])
-        ->middleware('role:kepala,owner')
-        ->name('menu.destroy');
+Route::delete('/menu/{id}', [MenuController::class, 'destroy'])
+    ->middleware('role:kepala,owner')
+    ->name('menu.destroy');
+
+// Staff, kepala, owner bisa melihat daftar bahan baku
+Route::get('/bahan-baku', [BahanBakuController::class, 'index'])
+    ->middleware('role:staff,kepala,owner')
+    ->name('bahan-baku.index');
+
+// Hanya kepala & owner yang bisa CRUD
+Route::get('/bahan-baku/create', [BahanBakuController::class, 'create'])
+    ->middleware('role:kepala,owner')
+    ->name('bahan-baku.create');
+
+Route::post('/bahan-baku', [BahanBakuController::class, 'store'])
+    ->middleware('role:kepala,owner')
+    ->name('bahan-baku.store');
+
+Route::get('/bahan-baku/{id}/edit', [BahanBakuController::class, 'edit'])
+    ->middleware('role:kepala,owner')
+    ->name('bahan-baku.edit');
+
+Route::put('/bahan-baku/{id}', [BahanBakuController::class, 'update'])
+    ->middleware('role:kepala,owner')
+    ->name('bahan-baku.update');
+
+Route::delete('/bahan-baku/{id}', [BahanBakuController::class, 'destroy'])
+    ->middleware('role:kepala,owner')
+    ->name('bahan-baku.destroy');// Staff, kepala, owner bisa melihat daftar bahan baku
+Route::get('/bahan-baku', [BahanBakuController::class, 'index'])
+    ->middleware('role:staff,kepala,owner')
+    ->name('bahan-baku.index');
+
+// Hanya kepala & owner yang bisa CRUD
+Route::get('/bahan-baku/create', [BahanBakuController::class, 'create'])
+    ->middleware('role:kepala,owner')
+    ->name('bahan-baku.create');
+
+Route::post('/bahan-baku', [BahanBakuController::class, 'store'])
+    ->middleware('role:kepala,owner')
+    ->name('bahan-baku.store');
+
+Route::get('/bahan-baku/{id}/edit', [BahanBakuController::class, 'edit'])
+    ->middleware('role:kepala,owner')
+    ->name('bahan-baku.edit');
+
+Route::put('/bahan-baku/{id}', [BahanBakuController::class, 'update'])
+    ->middleware('role:kepala,owner')
+    ->name('bahan-baku.update');
+
+Route::delete('/bahan-baku/{id}', [BahanBakuController::class, 'destroy'])
+    ->middleware('role:kepala,owner')
+    ->name('bahan-baku.destroy');
 });
