@@ -10,6 +10,7 @@ use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\PembelianController;
 use App\Http\Controllers\PenjualanController;
 use App\Http\Controllers\ResepMenuController;
+use App\Http\Controllers\ReportController;
 
 Route::get('/', function () {
     return redirect('/login');
@@ -216,4 +217,46 @@ Route::put('/resep-menu/{id_menu}', [ResepMenuController::class, 'update'])
 Route::delete('/resep-menu/{id_menu}', [ResepMenuController::class, 'destroy'])
     ->middleware('role:kepala,owner')
     ->name('resep-menu.destroy');
+
+// Laporan Penjualan
+Route::get('/laporan/penjualan', [ReportController::class, 'penjualan'])
+    ->middleware('role:staff,kepala,owner')
+    ->name('laporan.penjualan');
+
+// Laporan Pembelian
+Route::get('/laporan/pembelian', [ReportController::class, 'pembelian'])
+    ->middleware('role:kepala,owner')
+    ->name('laporan.pembelian');
+
+// Laporan Stok Menipis
+Route::get('/laporan/stok-menipis', [ReportController::class, 'stokMenipis'])
+    ->middleware('role:staff,kepala,owner')
+    ->name('laporan.stok-menipis');
+
+// export laporan penjualan
+Route::get('/laporan/penjualan/export/excel', [ReportController::class, 'exportPenjualanExcel'])
+    ->middleware('role:kepala,owner')
+    ->name('laporan.penjualan.export.excel');
+
+Route::get('/laporan/penjualan/export/pdf', [ReportController::class, 'exportPenjualanPdf'])
+    ->middleware('role:kepala,owner')
+    ->name('laporan.penjualan.export.pdf');
+
+// export laporan pembelian
+Route::get('/laporan/pembelian/export/excel', [ReportController::class, 'exportPembelianExcel'])
+    ->middleware('role:kepala,owner')
+    ->name('laporan.pembelian.export.excel');
+
+Route::get('/laporan/pembelian/export/pdf', [ReportController::class, 'exportPembelianPdf'])
+    ->middleware('role:kepala,owner')
+    ->name('laporan.pembelian.export.pdf');
+
+// export laporan stok menipis
+Route::get('/laporan/stok-menipis/export/excel', [ReportController::class, 'exportStokMenipisExcel'])
+    ->middleware('role:kepala,owner')
+    ->name('laporan.stok-menipis.export.excel');
+
+Route::get('/laporan/stok-menipis/export/pdf', [ReportController::class, 'exportStokMenipisPdf'])
+    ->middleware('role:kepala,owner')
+    ->name('laporan.stok-menipis.export.pdf');
 });

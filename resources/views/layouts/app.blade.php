@@ -428,6 +428,23 @@
             </div>
         </div>
 
+        <div class="nav-title">Laporan</div>
+        <nav class="nav">
+            <a href="{{ route('laporan.penjualan') }}" class="{{ request()->routeIs('laporan.penjualan') ? 'active' : '' }}">
+                <span>📈</span> <span>Laporan Penjualan</span>
+            </a>
+
+            @if(in_array(auth()->user()->role->nama_role, ['kepala', 'owner']))
+                <a href="{{ route('laporan.pembelian') }}" class="{{ request()->routeIs('laporan.pembelian') ? 'active' : '' }}">
+                    <span>🛍️</span> <span>Laporan Pembelian</span>
+                </a>
+            @endif
+
+            <a href="{{ route('laporan.stok-menipis') }}" class="{{ request()->routeIs('laporan.stok-menipis') ? 'active' : '' }}">
+                <span>⚠️</span> <span>Stok Menipis</span>
+            </a>
+        </nav>
+
         @if(session('success'))
             <div class="alert alert-success">{{ session('success') }}</div>
         @endif
