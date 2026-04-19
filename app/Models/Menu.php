@@ -25,4 +25,9 @@ class Menu extends Model
     {
         return $this->belongsTo(KategoriMenu::class, 'id_kategori', 'id_kategori');
     }
+
+    public function detailPenjualan()
+    {
+        return $this->hasMany(DetailPenjualan::class, 'id_menu', 'id_menu');
+    }
 }

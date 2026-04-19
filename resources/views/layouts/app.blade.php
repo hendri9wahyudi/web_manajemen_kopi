@@ -392,6 +392,10 @@
             <a href="{{ route('pembelian.index') }}" class="{{ request()->routeIs('pembelian.*') ? 'active' : '' }}">
                 <span>🛒</span> <span>Pembelian / Restok</span>
             </a>
+
+            <a href="{{ route('penjualan.index') }}" class="{{ request()->routeIs('penjualan.*') ? 'active' : '' }}">
+                <span>🧾</span> <span>Penjualan</span>
+            </a>
         </nav>
     </aside>
 

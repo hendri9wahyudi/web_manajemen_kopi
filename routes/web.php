@@ -8,6 +8,7 @@ use App\Http\Controllers\MenuController;
 use App\Http\Controllers\BahanBakuController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\PembelianController;
+use App\Http\Controllers\PenjualanController;
 
 Route::get('/', function () {
     return redirect('/login');
@@ -162,4 +163,30 @@ Route::put('/pembelian/{id}', [PembelianController::class, 'update'])
 Route::delete('/pembelian/{id}', [PembelianController::class, 'destroy'])
     ->middleware('role:kepala,owner')
     ->name('pembelian.destroy');
+
+// Semua role bisa melihat daftar penjualan
+Route::get('/penjualan', [PenjualanController::class, 'index'])
+    ->middleware('role:staff,kepala,owner')
+    ->name('penjualan.index');
+
+// Staff dan kepala bisa CRUD
+Route::get('/penjualan/create', [PenjualanController::class, 'create'])
+    ->middleware('role:staff,kepala')
+    ->name('penjualan.create');
+
+Route::post('/penjualan', [PenjualanController::class, 'store'])
+    ->middleware('role:staff,kepala')
+    ->name('penjualan.store');
+
+Route::get('/penjualan/{id}/edit', [PenjualanController::class, 'edit'])
+    ->middleware('role:staff,kepala')
+    ->name('penjualan.edit');
+
+Route::put('/penjualan/{id}', [PenjualanController::class, 'update'])
+    ->middleware('role:staff,kepala')
+    ->name('penjualan.update');
+
+Route::delete('/penjualan/{id}', [PenjualanController::class, 'destroy'])
+    ->middleware('role:staff,kepala')
+    ->name('penjualan.destroy');
 });
