@@ -9,6 +9,7 @@ use App\Http\Controllers\BahanBakuController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\PembelianController;
 use App\Http\Controllers\PenjualanController;
+use App\Http\Controllers\ResepMenuController;
 
 Route::get('/', function () {
     return redirect('/login');
@@ -189,4 +190,30 @@ Route::put('/penjualan/{id}', [PenjualanController::class, 'update'])
 Route::delete('/penjualan/{id}', [PenjualanController::class, 'destroy'])
     ->middleware('role:staff,kepala')
     ->name('penjualan.destroy');
+
+// Semua role bisa melihat daftar resep
+Route::get('/resep-menu', [ResepMenuController::class, 'index'])
+    ->middleware('role:staff,kepala,owner')
+    ->name('resep-menu.index');
+
+// Hanya kepala & owner yang bisa CRUD
+Route::get('/resep-menu/create', [ResepMenuController::class, 'create'])
+    ->middleware('role:kepala,owner')
+    ->name('resep-menu.create');
+
+Route::post('/resep-menu', [ResepMenuController::class, 'store'])
+    ->middleware('role:kepala,owner')
+    ->name('resep-menu.store');
+
+Route::get('/resep-menu/{id_menu}/edit', [ResepMenuController::class, 'edit'])
+    ->middleware('role:kepala,owner')
+    ->name('resep-menu.edit');
+
+Route::put('/resep-menu/{id_menu}', [ResepMenuController::class, 'update'])
+    ->middleware('role:kepala,owner')
+    ->name('resep-menu.update');
+
+Route::delete('/resep-menu/{id_menu}', [ResepMenuController::class, 'destroy'])
+    ->middleware('role:kepala,owner')
+    ->name('resep-menu.destroy');
 });

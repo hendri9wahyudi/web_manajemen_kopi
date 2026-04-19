@@ -65,8 +65,8 @@
         @enderror
     </div>
 
-    <div class="alert alert-error" style="background:#fff8ed; color:#8a5a2b; border-color:#f1ddbb;">
-        Penjualan saat ini belum mengurangi stok bahan baku otomatis. Untuk itu nanti perlu dibuat tabel resep menu.
+    <div class="alert alert-success">
+        Penjualan akan otomatis mengurangi stok bahan baku berdasarkan resep menu yang sudah dibuat.
     </div>
 
     <div class="card" style="padding:18px; background:#fff;">

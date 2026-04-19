@@ -30,4 +30,9 @@ class Menu extends Model
     {
         return $this->hasMany(DetailPenjualan::class, 'id_menu', 'id_menu');
     }
+
+    public function resepMenu()
+    {
+        return $this->hasMany(ResepMenu::class, 'id_menu', 'id_menu');
+    }
 }

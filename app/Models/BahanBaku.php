@@ -29,4 +29,14 @@ class BahanBaku extends Model
     {
         return $this->hasMany(DetailPembelian::class, 'id_bahan', 'id_bahan');
     }
+
+    public function resepMenu()
+    {
+        return $this->hasMany(ResepMenu::class, 'id_bahan', 'id_bahan');
+    }
+
+    public function pemakaianPenjualan()
+    {
+        return $this->hasMany(PemakaianBahanPenjualan::class, 'id_bahan', 'id_bahan');
+    }
 }

@@ -30,4 +30,9 @@ class DetailPenjualan extends Model
     {
         return $this->belongsTo(Menu::class, 'id_menu', 'id_menu');
     }
+
+    public function pemakaianBahan()
+    {
+        return $this->hasMany(PemakaianBahanPenjualan::class, 'id_detail_penjualan', 'id_detail_penjualan');
+    }
 }
