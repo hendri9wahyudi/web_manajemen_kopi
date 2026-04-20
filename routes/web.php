@@ -11,6 +11,8 @@ use App\Http\Controllers\PembelianController;
 use App\Http\Controllers\PenjualanController;
 use App\Http\Controllers\ResepMenuController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\ProfileController;
 
 Route::get('/', function () {
     return redirect('/login');
@@ -259,4 +261,38 @@ Route::get('/laporan/stok-menipis/export/excel', [ReportController::class, 'expo
 Route::get('/laporan/stok-menipis/export/pdf', [ReportController::class, 'exportStokMenipisPdf'])
     ->middleware('role:kepala,owner')
     ->name('laporan.stok-menipis.export.pdf');
+
+// Manajemen User
+Route::get('/manajemen-user', [UserController::class, 'index'])
+    ->middleware('role:kepala,owner')
+    ->name('manajemen-user.index');
+
+Route::get('/manajemen-user/create', [UserController::class, 'create'])
+    ->middleware('role:owner')
+    ->name('manajemen-user.create');
+
+Route::post('/manajemen-user', [UserController::class, 'store'])
+    ->middleware('role:owner')
+    ->name('manajemen-user.store');
+
+Route::get('/manajemen-user/{id}/edit', [UserController::class, 'edit'])
+    ->middleware('role:owner')
+    ->name('manajemen-user.edit');
+
+Route::put('/manajemen-user/{id}', [UserController::class, 'update'])
+    ->middleware('role:owner')
+    ->name('manajemen-user.update');
+
+Route::delete('/manajemen-user/{id}', [UserController::class, 'destroy'])
+    ->middleware('role:owner')
+    ->name('manajemen-user.destroy');
+
+// Profil
+Route::get('/profil', [ProfileController::class, 'edit'])
+    ->middleware('role:staff,kepala')
+    ->name('profil.edit');
+
+Route::put('/profil', [ProfileController::class, 'update'])
+    ->middleware('role:staff,kepala')
+    ->name('profil.update');
 });

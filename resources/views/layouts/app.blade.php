@@ -400,6 +400,18 @@
             <a href="{{ route('penjualan.index') }}" class="{{ request()->routeIs('penjualan.*') ? 'active' : '' }}">
                 <span>🧾</span> <span>Penjualan</span>
             </a>
+
+            @if(in_array(auth()->user()->role->nama_role, ['kepala', 'owner']))
+                <a href="{{ route('manajemen-user.index') }}" class="{{ request()->routeIs('manajemen-user.*') ? 'active' : '' }}">
+                    <span>👥</span> <span>Manajemen User</span>
+                </a>
+            @endif
+
+            @if(in_array(auth()->user()->role->nama_role, ['staff', 'kepala']))
+                <a href="{{ route('profil.edit') }}" class="{{ request()->routeIs('profil.*') ? 'active' : '' }}">
+                    <span>🙍</span> <span>Profil Saya</span>
+                </a>
+            @endif
         </nav>
     </aside>
 
