@@ -295,4 +295,12 @@ Route::get('/profil', [ProfileController::class, 'edit'])
 Route::put('/profil', [ProfileController::class, 'update'])
     ->middleware('role:staff,kepala')
     ->name('profil.update');
+
+Route::get('/penjualan/{id}/nota', [PenjualanController::class, 'nota'])
+    ->middleware('role:staff,kepala,owner')
+    ->name('penjualan.nota');
+
+Route::get('/penjualan/{id}/nota/pdf', [PenjualanController::class, 'notaPdf'])
+    ->middleware('role:staff,kepala,owner')
+    ->name('penjualan.nota.pdf');
 });

@@ -58,6 +58,7 @@
                         @if(in_array(auth()->user()->role->nama_role, ['staff', 'kepala']))
                             <td>
                                 <div class="actions">
+                                    <a href="{{ route('penjualan.nota', $item->id_penjualan) }}" class="btn btn-light" target="_blank">Nota</a>
                                     <a href="{{ route('penjualan.edit', $item->id_penjualan) }}" class="btn btn-light">Edit</a>
 
                                     <form action="{{ route('penjualan.destroy', $item->id_penjualan) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus transaksi penjualan ini?')">

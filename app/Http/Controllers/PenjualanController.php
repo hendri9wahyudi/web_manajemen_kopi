@@ -10,6 +10,7 @@ use App\Models\BahanBaku;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class PenjualanController extends Controller
 {
@@ -286,5 +287,27 @@ class PenjualanController extends Controller
                 ]);
             }
         }
+    }
+
+    public function nota($id)
+    {
+        $penjualan = Penjualan::with([
+            'user.role',
+            'details.menu.kategori',
+        ])->findOrFail($id);
+
+        return view('penjualan.nota', compact('penjualan'));
+    }
+
+    public function notaPdf($id)
+    {
+        $penjualan = Penjualan::with([
+            'user.role',
+            'details.menu.kategori',
+        ])->findOrFail($id);
+
+        $pdf = Pdf::loadView('penjualan.nota_pdf', compact('penjualan'));
+
+        return $pdf->download('nota-penjualan-' . $penjualan->id_penjualan . '.pdf');
     }
 }
